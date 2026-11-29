@@ -8,9 +8,9 @@
 import SwiftUI
 
 struct WakeUpSelectionView: View {
-    @AppStorage("gender") var gender: Gender = .male
-    @AppStorage("weight") var weight: Int = 70
-    @AppStorage("age") var age: Int = 18
+    @AppStorage("gender", store: UserDefaults.shared) var gender: Gender = .male
+    @AppStorage("weight", store: UserDefaults.shared) var weight: Int = 70
+    @AppStorage("age", store: UserDefaults.shared) var age: Int = 18
     @State private var wakeUpTime = Calendar.current.date(from: DateComponents(hour: 7, minute: 0)) ?? Date()
 
     @Binding var path: NavigationPath

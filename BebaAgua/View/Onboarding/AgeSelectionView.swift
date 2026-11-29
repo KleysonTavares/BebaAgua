@@ -8,8 +8,8 @@
 import SwiftUI
 
 struct AgeSelectionView: View {
-    @AppStorage("gender") var gender: Gender = .male
-    @AppStorage("weight") var weight: Int = 70
+    @AppStorage("gender", store: UserDefaults.shared) var gender: Gender = .male
+    @AppStorage("weight", store: UserDefaults.shared) var weight: Int = 70
     @State private var age: Int = 18
     @Binding var path: NavigationPath
     

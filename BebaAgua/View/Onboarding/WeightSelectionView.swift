@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct WeightSelectionView: View {
-    @AppStorage("gender") var gender: Gender = .male
+    @AppStorage("gender", store: UserDefaults.shared) var gender: Gender = .male
     @State private var weight: Int = 70
     @Binding var path: NavigationPath
     
