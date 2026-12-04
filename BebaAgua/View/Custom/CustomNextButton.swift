@@ -12,7 +12,10 @@ struct CustomNextButton: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: true)
             .padding()
+            .frame(width: 100)
             .frame(width: 100)
             .background(Color.blue)
             .foregroundColor(.white)
