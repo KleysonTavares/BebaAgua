@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct BedTimeSelectionView: View {
-    @AppStorage("gender") var gender: Gender = .male
-    @AppStorage("weight") var weight: Int = 70
-    @AppStorage("age") var age: Int = 18
-    @AppStorage("wakeUpTime") var wakeUpTime: String = "06:00"
+    @AppStorage("gender", store: UserDefaults.shared) var gender: Gender = .male
+    @AppStorage("weight", store: UserDefaults.shared) var weight: Int = 70
+    @AppStorage("age", store: UserDefaults.shared) var age: Int = 18
+    @AppStorage("wakeUpTime", store: UserDefaults.shared) var wakeUpTime: String = "06:00"
+    @AppStorage("completedOnboarding", store: UserDefaults.shared) var completedOnboarding: Bool = false
     @State private var bedTime = Calendar.current.date(from: DateComponents(hour: 22, minute: 0)) ?? Date()
 
     @Binding var path: NavigationPath
@@ -56,7 +57,6 @@ struct BedTimeSelectionView: View {
                 
                 Button(action: {
                     saveBedTime()
-                    MainTabView()
                 }) {
                     Text(LocalizedStringKey("next"))
                         .customNextButton()

@@ -21,7 +21,7 @@ struct HistoryView: View {
     
     @State private var currentDate: Date = .now
     @State private var selectedPeriod: Period = .week
-    @AppStorage("dailyGoal") var dailyGoal: Double = 2000
+    @AppStorage("dailyGoal", store: UserDefaults.shared) var dailyGoal: Double = 2000
     
     enum Period: String, CaseIterable {
         case week = "week"

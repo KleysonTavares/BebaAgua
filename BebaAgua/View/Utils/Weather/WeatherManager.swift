@@ -18,8 +18,8 @@ struct Current: Codable {
 }
 
 class WeatherManager: ObservableObject {
-    @AppStorage("dailyGoal") var dailyGoal: Double = 2000
-    @AppStorage("adjustedGoal") var adjustedGoal: Double = 2000
+    @AppStorage("dailyGoal", store: UserDefaults.shared) var dailyGoal: Double = 2000
+    @AppStorage("adjustedGoal", store: UserDefaults.shared) var adjustedGoal: Double = 2000
     @Published var temperature: Double?
     @Published var humidity: Int?
 

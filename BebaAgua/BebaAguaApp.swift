@@ -10,7 +10,7 @@ import SwiftUI
 
 @main
 struct WaterTrackerApp: App {
-    @AppStorage("completedOnboarding") var completedOnboarding: Bool = false
+    @AppStorage("completedOnboarding", store: UserDefaults.shared) var completedOnboarding: Bool = false
     @StateObject private var coreDataManager = CoreDataManager()
 
     var body: some Scene {
