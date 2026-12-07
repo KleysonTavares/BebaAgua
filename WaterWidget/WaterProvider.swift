@@ -13,26 +13,24 @@ struct WaterProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (WaterEntry) -> ()) {
-        let entry = WaterEntry(date: Date())
-        completion(entry)
+        completion(WaterEntry(date: Date()))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<WaterEntry>) -> ()) {
-        var entries: [WaterEntry] = [] // Começa vazio
         let currentDate = Date()
         let calendar = Calendar.current
-        
-        // 1. Primeiro adicione as entradas ao array
-        entries.append(WaterEntry(date: currentDate))
-        
-        let nextMidnight = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: currentDate)!)
-        entries.append(WaterEntry(date: nextMidnight, waterIntake: 0))
-        
-        // 2. Agora sim, crie a timeline com o array preenchido
-        let reloadDate = calendar.date(byAdding: .minute, value: 1, to: nextMidnight)!
+        guard let tomorrow = calendar.date(byAdding: .day, value: 1, to: currentDate) else {
+            completion(Timeline(entries: [WaterEntry(date: currentDate)], policy: .atEnd))
+            return
+        }
+        let nextMidnight = calendar.startOfDay(for: tomorrow)
+        let reloadDate = calendar.date(byAdding: .minute, value: 1, to: nextMidnight) ?? nextMidnight
+        let entries: [WaterEntry] = [
+            WaterEntry(date: currentDate),
+            WaterEntry(date: nextMidnight, waterIntake: 0, isNewDay: true)
+        ]
+
         let timeline = Timeline(entries: entries, policy: .after(reloadDate))
-        
-        // 3. Devolva a timeline completa
         completion(timeline)
     }
 }
