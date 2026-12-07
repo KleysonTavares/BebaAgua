@@ -12,20 +12,28 @@ struct WaterEntry: TimelineEntry {
     let waterIntake: Double
     let dailyGoal: Double
     let adjustedGoal: Double
-
-    init(date: Date, waterIntake: Double? = nil) {
+    
+    init(date: Date, waterIntake: Double? = nil, isNewDay: Bool = false) {
         self.date = date
-        // Sempre buscamos as metas atualizadas
         self.dailyGoal = UserDefaults.shared.double(forKey: UserDefaults.Keys.dailyGoal)
         self.adjustedGoal = UserDefaults.shared.double(forKey: UserDefaults.Keys.adjustedGoal)
         
         if let intake = waterIntake {
             self.waterIntake = intake
+        } else if isNewDay || !Calendar.current.isDateInToday(date) {
+            self.waterIntake = 0
         } else {
-            // Se a data da entrada for HOJE, pega o que está no App
-            // Se for uma data FUTURA (meia-noite), assume 0
-            let isToday = Calendar.current.isDateInToday(date)
-            self.waterIntake = isToday ? UserDefaults.shared.double(forKey: UserDefaults.Keys.waterIntake) : 0
+            let formatter = DateFormatter()
+            formatter.dateFormat = "dd-MM-yyyy"
+            let todayString = formatter.string(from: Date())
+            let savedResetDate = UserDefaults.shared.string(forKey: UserDefaults.Keys.lastResetDate)
+            
+            // Se lastResetDate estiver preenchido e for de um dia anterior, zera; caso contrário, lê o consumo de hoje
+            if let savedResetDate, !savedResetDate.isEmpty, savedResetDate != todayString {
+                self.waterIntake = 0
+            } else {
+                self.waterIntake = UserDefaults.shared.double(forKey: UserDefaults.Keys.waterIntake)
+            }
         }
     }
 }

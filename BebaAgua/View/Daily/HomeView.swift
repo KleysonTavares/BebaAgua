@@ -95,12 +95,16 @@ struct HomeView: View {
     }
 
     func addWater(amount: Double) {
-        withAnimation { waterIntake += amount }
+        let newIntake = waterIntake + amount
+        withAnimation {
+            waterIntake = newIntake
+        }
+        UserDefaults.shared.set(newIntake, forKey: UserDefaults.Keys.waterIntake)
+        WidgetCenter.shared.reloadTimelines(ofKind: "WaterWidget")
 
         DispatchQueue.global(qos: .userInitiated).async {
             coreDataManager.saveDailyIntake(date: Date(), waterConsumed: amount)
             healthKitManager.saveWaterConsumption(amount: amount)
-            WidgetCenter.shared.reloadAllTimelines()
             NotificationManager.shared.scheduleDailyNotifications(wakeUpTime: wakeUpTime, bedTime: bedTime, interval: reminderInterval)
         }
             SoundManager.shared.playSound(named: "drink")
